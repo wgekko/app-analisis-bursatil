@@ -75,3 +75,15 @@ python tests/verificar_equivalencia.py --v1 ruta/main_version_1.py --v2 ruta/mai
   combinaciones, en la que EMA y RSI no influían en el error y el desempate favorecía a los primeros valores.
 - Rango máximo de fechas: 10 años (`MAX_ANIOS`), por consumo de memoria del OLS por lotes.
 - Versiones probadas: numpy 2.5, pandas 3.0, scikit-learn 1.9, FastAPI 0.168, Bun 1.5.0, Python 3.12.
+
+
+
+video demo
+
+
+
+
+https://github.com/user-attachments/assets/1527e6e4-58bb-4541-83a2-63365c01af4e
+
+
+
