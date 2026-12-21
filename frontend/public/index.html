@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Análisis-Optimización-Backtesting Bursátil</title>
+  <!--<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📈%3C/text%3E%3C/svg%3E">-->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 18.5h2.5v-6H3.5v6zm4.5 0h2.5v-9H8v9zm4.5 0h2.5v-12h-2.5v12zm4.5 0H20v-7.5h-2.5v7.5zM3.5 10.5l4-4 4 4 6.2-6.2L16 2.5h5.5V8l-1.7-1.7-5.8 5.8-4-4-3.5 3.5-.5-.7z' fill='%231A73E8'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="icono.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>Configuración</h2>
+    <form id="form" autocomplete="off">
+      <fieldset class="modo">
+        <legend>Modelo</legend>
+        <label><input type="radio" name="modo" value="v1" checked> OLS por indicador</label>
+        <label><input type="radio" name="modo" value="v2"> Multivariado</label>
+      </fieldset>
+
+      <label for="ticker">Ticker bursátil</label>
+      <input id="ticker" type="text" value="NVDA" maxlength="15" spellcheck="false" required>
+
+      <label for="inicio">Fecha de inicio</label>
+      <input id="inicio" type="date" value="2022-10-25" required>
+
+      <label for="fin">Fecha de fin</label>
+      <input id="fin" type="date" required>
+
+      <label for="window">Ventana de entrenamiento (días bursátiles): <output id="window-val">30</output></label>
+      <input id="window" type="range" min="20" max="120" step="5" value="30">
+
+      <label class="check" title="Busca automáticamente la mejor combinación de periodos para SMA, EMA y RSI.">
+        <input id="optimizar" type="checkbox" checked> Optimizar parámetros de indicadores
+      </label>
+
+      <div id="opts-v1">
+        <label for="metodo">Búsqueda de parámetros</label>
+        <select id="metodo">
+          <option value="indicador">Por indicador (recomendada)</option>
+          <option value="grilla">Grilla original (48 combinaciones)</option>
+        </select>
+      </div>
+
+      <div id="opts-v2" hidden>
+        <label for="modelo">Algoritmo de regresión</label>
+        <select id="modelo">
+          <option>Ridge</option>
+          <option>Lasso</option>
+          <option>ElasticNet</option>
+        </select>
+        <label for="alpha">Regularización (alpha): <output id="alpha-val">1.0</output></label>
+        <input id="alpha" type="range" min="0.01" max="10" step="0.1" value="1">
+        <label for="comision">Comisión / deslizamiento por operación (%): <output id="comision-val">0.10</output></label>
+        <input id="comision" type="range" min="0" max="0.5" step="0.05" value="0.1">
+        <label for="sl">Stop Loss (múltiplos de ATR): <output id="sl-val">2.0</output></label>
+        <input id="sl" type="range" min="1" max="5" step="0.5" value="2">
+        <label for="tp">Take Profit (múltiplos de ATR): <output id="tp-val">3.0</output></label>
+        <input id="tp" type="range" min="1" max="8" step="0.5" value="3">
+      </div>
+
+      <button id="run" class="primary" type="submit">Ejecutar análisis y backtest</button>
+    </form>
+  </aside>
+
+  <main>
+    <h1>Análisis, Optimización y Backtesting Bursátil</h1>
+    <p id="subtitulo" class="sub"></p>
+    <div class="info">El cálculo suele tardar pocos segundos. La primera consulta de un ticker puede demorar un poco más porque descarga los datos de mercado.</div>
+    <div id="estado" role="status" aria-live="polite"></div>
+    <div id="resultados"></div>
+  </main>
+</div>
+<script src="/vendor/plotly.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

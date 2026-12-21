@@ -1,0 +1,74 @@
+:root {
+  --bg: #0e1117;
+  --panel: #161a23;
+  --panel-2: #1c212c;
+  --borde: #2a2f3b;
+  --texto: #e6e8ee;
+  --texto-2: #9aa3b5;
+  --acento: #ff4b4b;
+  --info-bg: #14243a;
+  --info-fg: #7db7f5;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--texto); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+.layout { display: grid; grid-template-columns: 300px 1fr; min-height: 100vh; }
+.sidebar { background: var(--panel); border-right: 1px solid var(--borde); padding: 1.25rem 1rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.sidebar h2 { font-size: 1rem; margin: 0 0 1rem; }
+main { padding: 1.5rem 2rem 4rem; min-width: 0; }
+h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+h2.sec { font-size: 1.2rem; margin: 2rem 0 .75rem; }
+.sub { color: var(--texto-2); margin: 0 0 1rem; }
+
+form label { display: block; margin: .9rem 0 .3rem; font-size: .8rem; color: var(--texto-2); }
+form label.check { display: flex; gap: .5rem; align-items: center; color: var(--texto); margin: 1rem 0; cursor: pointer; }
+input[type=text], input[type=date], select {
+  width: 100%; padding: .5rem .6rem; background: var(--bg); color: var(--texto);
+  border: 1px solid var(--borde); border-radius: 6px; font: inherit;
+}
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+input[type=range] { width: 100%; accent-color: var(--acento); }
+fieldset.modo { border: 1px solid var(--borde); border-radius: 6px; padding: .4rem .7rem .6rem; margin: 0 0 .5rem; }
+fieldset.modo legend { font-size: .75rem; color: var(--texto-2); padding: 0 .3rem; }
+fieldset.modo label { display: flex; gap: .5rem; align-items: center; margin: .4rem 0 0; color: var(--texto); font-size: .9rem; cursor: pointer; }
+output { color: var(--acento); font-weight: 600; }
+
+button.primary {
+  width: 100%; margin-top: 1.25rem; padding: .65rem; background: var(--acento); color: #fff;
+  border: 0; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer;
+}
+button.primary:disabled { opacity: .6; cursor: progress; }
+button.link { background: var(--panel-2); color: var(--texto); border: 1px solid var(--borde); border-radius: 6px; padding: .5rem .9rem; font: inherit; cursor: pointer; margin: .5rem .5rem 0 0; }
+button.link:hover { border-color: var(--texto-2); }
+
+.info, .error { padding: .8rem 1rem; border-radius: 8px; margin: 1rem 0; }
+.info { background: var(--info-bg); color: var(--info-fg); }
+.error { background: #3a1616; color: #ff9b9b; }
+.cargando { display: flex; align-items: center; gap: .75rem; color: var(--texto-2); margin: 1rem 0; }
+.spinner { width: 18px; height: 18px; border: 3px solid var(--borde); border-top-color: var(--acento); border-radius: 50%; animation: giro .8s linear infinite; }
+@keyframes giro { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.metric .m-label { font-size: .78rem; color: var(--texto-2); }
+.metric .m-value { font-size: 1.9rem; line-height: 1.2; }
+.chart { width: 100%; min-height: 420px; margin: .5rem 0; }
+
+.tabla-scroll { overflow: auto; max-height: 460px; border: 1px solid var(--borde); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: .8rem; }
+th, td { padding: .4rem .7rem; border-bottom: 1px solid var(--borde); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { position: sticky; top: 0; background: var(--panel-2); color: var(--texto-2); font-weight: 500; }
+tbody tr.mejor td { color: #6fe39b; }
+details { margin: 1.5rem 0 .5rem; }
+summary { cursor: pointer; padding: .5rem 0; }
+.nota { color: var(--texto-2); font-size: .8rem; margin: .5rem 0; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--borde); }
+  main { padding: 1rem; }
+  .metric .m-value { font-size: 1.5rem; }
+}
